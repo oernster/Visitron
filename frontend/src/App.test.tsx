@@ -77,6 +77,14 @@ describe('the check', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Checking example.org (1 of 2)')
     expect(bandButton('Checking')).toBeDisabled()
 
+    act(() => events.send({ done: 1, total: 2, site: 'example.com' }))
+    expect(screen.getByRole('status')).toHaveTextContent('Checking example.com (2 of 2)')
+
+    // After the last website the check reads page loads: never "3 of 2".
+    act(() => events.send({ done: 2, total: 2, site: '' }))
+    expect(screen.getByRole('status')).toHaveTextContent(/^Reading page loads$/)
+    expect(bandButton('Checking')).toBeDisabled()
+
     act(() => events.send({ done: 2, total: 0, site: '' }))
     await waitFor(() => expect(bridge.Overview).toHaveBeenCalledTimes(2))
     expect(bandButton('Refresh')).toBeEnabled()

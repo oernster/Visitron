@@ -175,7 +175,11 @@ export function App() {
       {state?.problem && <p className="problem" role="alert">{state.problem}</p>}
 
       <div className="status" role="status" aria-live="polite">
-        {progress && <span>Checking {progress.site} ({progress.done + 1} of {progress.total})</span>}
+        {progress && progress.done < progress.total && (
+          <span>Checking {progress.site} ({progress.done + 1} of {progress.total})</span>
+        )}
+        {/* Every website is read; the check is on to the page loads. */}
+        {progress && progress.done >= progress.total && <span>Reading page loads</span>}
         {!progress && overview && (
           <span>
             {overview.lastSuccess ? `Last checked ${overview.lastSuccess}.` : 'Not checked yet.'}
