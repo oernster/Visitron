@@ -1320,3 +1320,16 @@ cannot tell the two apart.
   period, downloads to date, the daily chart and the tables in Statistics.
 - Verified by
   `internal/domain/figures_test.go::TestOnlyTheLatestReleaseCountsBetweenReadings`.
+
+**Amendment 35 (2026-12-01): the last step of a check's progress.** Found by
+the owner on 2026-12-01: a refresh over 31 websites ended on "Checking (32 of
+31)" with no website named. Once every website is read, a check reads page
+loads from GoatCounter and reports one more step whose count equals the
+number of websites; the window added one to it as it does for a website.
+Measured in the page test before the fix: two websites ended on "Checking (3
+of 2)".
+
+- FR-033: while a check reads a website, the window says "Checking" with its
+  address and its place among the websites, counted from 1. Once every
+  website is read, it says "Reading page loads" until the check ends. Verified
+  by `App.test.tsx::follows a running check and reloads the list when it ends`.
